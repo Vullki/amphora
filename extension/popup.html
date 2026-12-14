@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="color-scheme" content="dark">
+  <title>Amphora</title>
+  <link rel="preload" href="fonts/inter-display-light.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header>
+    <div>
+      <h1 aria-label="Amphora">ΛMPHORΛ</h1>
+      <p class="label">AI memory exporter</p>
+    </div>
+    <p id="source" class="source" hidden></p>
+  </header>
+
+  <main>
+    <section id="look" class="vessel">
+      <img class="jar" src="vessel.webp" alt="" width="80" height="115">
+      <div class="reading">
+        <p id="count" class="count"></p>
+        <p id="note" class="note" aria-live="polite">Looking at this tab…</p>
+      </div>
+      <div id="open" class="open" hidden>
+        <button type="button" class="metal" data-open="https://chatgpt.com/">Open ChatGPT</button>
+        <button type="button" class="metal" data-open="https://claude.ai/">Open Claude</button>
+      </div>
+    </section>
+
+    <section id="formats" class="formats" hidden>
+      <button type="button" class="metal main" data-format="md">
+        <span class="title">Markdown</span>
+        <small data-hint="Read it, or give it to another AI">Read it, or give it to another AI</small>
+        <span class="ext" aria-hidden="true">.md</span>
+      </button>
+      <div class="row">
+        <button type="button" data-format="csv"><span class="title">CSV</span><small data-hint="Spreadsheets">Spreadsheets</small></button>
+        <button type="button" data-format="json"><span class="title">JSON</span><small data-hint="Full backup">Full backup</small></button>
+        <button type="button" data-format="copy"><span class="title">Copy</span><small data-hint="As text">As text</small></button>
+      </div>
+    </section>
+
+    <p id="status" class="status" role="status" hidden></p>
+
+    <canvas id="threads" aria-hidden="true"></canvas>
+  </main>
+
+  <footer>
+    <p>Runs in your browser with your own sign-in. Nothing is sent anywhere else.</p>
+    <p>Not affiliated with OpenAI or Anthropic · <a href="https://vullki.com/" target="_blank" rel="noopener">VULLKI</a></p>
+  </footer>
+
+  <script src="vessel.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

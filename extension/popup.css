@@ -1,0 +1,203 @@
+/* The Vessel: Brushed Silver Noir. Black, brushed silver, off-white text; the only
+   highlight is white light, and it means "working". */
+@font-face {
+  font-family: "Amphora Display";
+  src: url("fonts/inter-display-light.woff2") format("woff2"); /* Inter Display Light, OFL, see fonts/OFL.txt */
+  font-weight: 300;
+  font-display: block;
+}
+
+:root {
+  --bg: #000;
+  --surface: #0d0d0d;
+  --surface-hi: #151517;
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hi: rgba(255, 255, 255, 0.18);
+  --text: #e6e4df;
+  --soft: #b9b8b4;
+  --muted: #8a8a8e;
+  --danger: #f2a0a0;
+  --silver: linear-gradient(180deg, #f4f4f4 0%, #dcdcdc 22%, #c2c2c2 42%, #808080 72%, #9a9a9a 100%);
+  --edge: linear-gradient(180deg, #dcdcdc 0%, #808080 38%, #2e2e2e 70%, #6a6a6a 100%);
+  --display: "Amphora Display", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --mono: "JetBrains Mono", "Cascadia Mono", ui-monospace, Consolas, monospace;
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  width: 340px;
+  padding: 16px;
+  background: var(--bg);
+  color: var(--text);
+  font: 14px/1.45 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+}
+
+header { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+h1 {
+  font: 300 17px/1 var(--display);
+  letter-spacing: 0.32em;
+  background: var(--silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.label, .source {
+  font: 500 10px/1 var(--mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.label { margin-top: 7px; }
+.source {
+  padding: 5px 8px 4px;
+  border: 1px solid var(--border-hi);
+  border-radius: 999px;
+  color: var(--soft);
+}
+
+main { position: relative; }
+
+/* The vessel: the count on the left, the amphora on the right, threads between. */
+.vessel {
+  display: grid;
+  grid-template-columns: 1fr 80px;
+  column-gap: 12px;
+  padding: 16px 14px 16px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background:
+    radial-gradient(110px 120px at calc(100% - 54px) 46%, rgba(255, 255, 255, 0.045), transparent 70%),
+    var(--surface);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+.jar {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+  margin-top: 14px; /* headroom: the threads arc over the rim and drop into the mouth */
+  width: 80px;
+  height: 115px;
+  mix-blend-mode: screen; /* the art's black melts into the panel */
+}
+.reading { grid-column: 1; grid-row: 1; align-self: center; position: relative; z-index: 2; }
+
+.count:empty { display: none; }
+.num {
+  display: block;
+  font: 300 56px/0.95 var(--display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums lining-nums;
+  background: var(--silver);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* Room for the gradient under the descender line, so the digits are not clipped. */
+  padding-bottom: 2px;
+}
+.unit { display: block; margin-top: 4px; font-size: 12.5px; color: var(--soft); }
+.note { margin-top: 10px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.count:empty + .note { margin-top: 0; font-size: 13px; color: var(--soft); }
+.note.bad, .count:empty + .note.bad { color: var(--danger); }
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: 12px;
+  transition: background-color 0.2s var(--ease), border-color 0.2s var(--ease), opacity 0.2s var(--ease);
+}
+button:hover:not(:disabled) { background-color: var(--surface-hi); border-color: var(--border-hi); }
+button:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+button:disabled { opacity: 0.4; cursor: default; }
+
+/* A brushed-metal edge: a 1px silver border drawn by the background. */
+.metal {
+  border-color: transparent;
+  background:
+    linear-gradient(180deg, #17171a, #0b0b0c) padding-box,
+    var(--edge) border-box;
+}
+.metal:hover:not(:disabled) {
+  border-color: transparent;
+  background:
+    linear-gradient(180deg, #1d1d21, #101012) padding-box,
+    linear-gradient(180deg, #f4f4f4 0%, #9a9a9a 38%, #3a3a3a 70%, #808080 100%) border-box;
+}
+
+.open { grid-column: 1 / -1; grid-row: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.open button { padding: 9px 10px; font-weight: 600; font-size: 13px; }
+
+.formats { display: grid; gap: 8px; margin-top: 10px; }
+.formats button {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: start;
+}
+.formats .title { font-weight: 600; }
+.formats small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); }
+
+/* Markdown: the one that matters most, full width. */
+.main { padding: 12px 52px 12px 14px; }
+.main .title { font-size: 15px; }
+.ext {
+  position: absolute;
+  right: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font: 500 11px/1 var(--mono);
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+/* CSV · JSON · Copy: one quiet row. */
+.row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.row button { padding: 9px 10px; min-width: 0; }
+.row .title { font-size: 13px; }
+.row small { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* Reading: a sweep of white light across the button. */
+button.working:disabled { opacity: 1; }
+.working::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(255, 255, 255, 0.13) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: sweep 1.15s cubic-bezier(0.77, 0, 0.175, 1) infinite;
+  pointer-events: none;
+}
+@keyframes sweep { to { transform: translateX(100%); } }
+
+/* Done: the button becomes its receipt. */
+.receipt small { color: var(--text); }
+
+.status { margin-top: 10px; padding: 0 2px; font-size: 12.5px; color: var(--soft); }
+.status.bad { color: var(--danger); }
+
+/* One canvas over main: threads behind the count, the pour over the buttons. */
+#threads {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+footer { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 11.5px; color: var(--muted); }
+footer p + p { margin-top: 4px; }
+footer a { color: var(--soft); }
+
+@media (prefers-reduced-motion: reduce) {
+  button { transition: none; }
+  .working::after { animation: none; transform: none; background: rgba(255, 255, 255, 0.06); }
+}
