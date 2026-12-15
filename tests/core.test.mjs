@@ -412,7 +412,7 @@ test('Claude memory files: one file that fails keeps its name and summary, and s
   assert.equal(cooking.details, null);
   assert.deepEqual(d.problems, ['1 memory could not be read in full (HTTP 500); its name and summary are included.']);
   assert.equal(x.describe('Downloaded', { platform: 'claude', ...d }), 'Downloaded 5 memories. 1 memory could not be read in full (HTTP 500); its name and summary are included.');
-  assert.match(x.toMarkdown({ platform: 'claude', exportedAt: '2026-12-14T10:00:00Z', ...d }), /### Cooking\n\nFavourite dishes\n\nUpdated 2026-11-05\n\n\(The details of this memory could not be read\.\)/);
+  assert.match(x.toMarkdown({ ...d, platform: 'claude', exportedAt: '2026-12-14T10:00:00Z' }), /### Cooking\n\nFavourite dishes\n\nUpdated 2026-11-05\n\n\(The details of this memory could not be read\.\)/);
 });
 
 test('Claude memory files: a project without an index file is named the way Claude\'s panel asks', async () => {
@@ -433,7 +433,7 @@ test('Claude memory files: an empty memory is said plainly', async () => {
 
 test('Claude memory files in Markdown: groups, projects, summaries, dates, other names, details', async () => {
   const d = await x.collect(melange().fetch, 'claude', {});
-  assert.equal(x.toMarkdown({ platform: 'claude', exportedAt: '2026-12-14T10:00:00.000Z', ...d }), `# Claude memory
+  assert.equal(x.toMarkdown({ ...d, platform: 'claude', exportedAt: '2026-12-14T10:00:00.000Z' }), `# Claude memory
 
 Exported 2026-12-14 · 5 memories
 
@@ -491,7 +491,7 @@ ${FOOTER}`);
 });
 
 test('Claude memory files in CSV and JSON', async () => {
-  const d = { platform: 'claude', exportedAt: '2026-12-14T10:00:00.000Z', ...(await x.collect(melange().fetch, 'claude', {})) };
+  const d = { ...(await x.collect(melange().fetch, 'claude', {})), platform: 'claude', exportedAt: '2026-12-14T10:00:00.000Z' };
   const rows = x.toCsv(d).split('\r\n');
   assert.equal(rows[0], '﻿Group,Project,Title,Summary,Updated,Details,Also called,File');
   // Details start with "- ", so they get the spreadsheet guard like any other cell.
@@ -519,6 +519,6 @@ test('a memory\'s own headings nest one step below its title, without skipping l
   const deep = { ...FILES, '/projects/bakery/overview.md': '---\nname: overview\n---\n\n## Who\n\n- one\n\n### Detail\n\n```\n# not a heading\n```\n' };
   const d = await x.collect(melange({ [READ]: (c) => (c.method === 'POST' && deep[c.body?.path]
     ? [200, { ...INDEX.data.find((f) => f.path === c.body.path), content: deep[c.body.path] }] : [404, {}]) }).fetch, 'claude', {});
-  const md = x.toMarkdown({ platform: 'claude', exportedAt: '2026-12-14T10:00:00Z', ...d });
+  const md = x.toMarkdown({ ...d, platform: 'claude', exportedAt: '2026-12-14T10:00:00Z' });
   assert.match(md, /#### Overview\n\nThe bakery plan\n\nUpdated 2026-09-14\n\n##### Who\n\n- one\n\n###### Detail\n\n```\n# not a heading\n```\n\n---\n\n\*Exported with Amphora/);
 });

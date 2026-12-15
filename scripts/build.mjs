@@ -19,7 +19,7 @@ writeFileSync(file('dist/extension/core.js'), `${core}\n`);
 const zip = `amphora-${version}.zip`;
 execFileSync('C:/Windows/System32/tar.exe', ['-a', '-cf', `../${zip}`, '*'], { cwd: file('dist/extension') });
 
-const icon = `data:image/png;base64,${readFileSync(file('extension/icons/glyph-48.png')).toString('base64')}`;
+const icon = `data:image/png;base64,${readFileSync(file('extension/icons/icon-32.png')).toString('base64')}`;
 const header = `// ==UserScript==
 // @name         Amphora: Memory Exporter for ChatGPT
 // @namespace    https://vullki.com/

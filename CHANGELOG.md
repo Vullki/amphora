@@ -2,6 +2,16 @@
 
 All notable changes to Amphora. Newest first.
 
+## 1.0.1 (2026-12-15)
+
+A new icon. Everything else is as in 1.0.0: the same code, permissions and exports.
+
+### Changed
+- **The icon:** a silver amphora with the Λ window and smoke rising from its lip, on a carbon tile, drawn by VULLKI.
+  It is now the icon everywhere: the toolbar, the extensions page, the install dialog, the Chrome Web Store and the
+  userscript. In the toolbar the vase is drawn larger with slightly heavier lines, so it stays clear at 16 px.
+- The icons are cut from one vector file, `design/amphora-icon.svg`, by `npm run icons`.
+
 ## 1.0.0 (2026-12-15)
 
 First public release: a Chrome extension and a userscript, built from one shared core. Published on the [Chrome Web Store](https://chromewebstore.google.com/detail/pciiejdpahgjghkfmajgcapfjlminikm) on 2026-12-15.

@@ -1,5 +1,5 @@
-// Cuts the popup's vase (extension/vessel.webp) from design/icon-source.jpg, the same
-// amphora as the icon. The crop starts at the rim, so the popup's own threads arrive
+// Cuts the popup's vase (extension/vessel.webp) from design/icon-source.jpg, the first
+// Amphora art (the icon has been design/amphora-icon.svg since 1.0.1). The crop starts at the rim, so the popup's own threads arrive
 // where the art's single thread used to, and the art's strands carry on inside.
 import { chromium } from 'playwright';
 import { readFileSync, writeFileSync } from 'node:fs';

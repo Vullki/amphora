@@ -30,15 +30,16 @@ test('each icon is the size the manifest says', () => {
   }
 });
 
-test('every icon but the store one is the bare glyph: no tile behind it', () => {
-  // Corners fully transparent, as on every clean toolbar icon. Only the 128 (Web Store,
-  // install dialog) is the full art on its tile.
-  const small = Object.entries(manifest.icons).filter(([size]) => size !== '128').map(([, file]) => file);
-  const glyphs = [...new Set([...Object.values(manifest.action.default_icon), ...small])];
-  assert.equal(glyphs.length, 4, 'glyph 16, 24, 32 and 48');
-  for (const file of glyphs) {
-    const corners = execFileSync('python', ['-c', `from PIL import Image; im = Image.open(r'dist/extension/${file}').convert('RGBA'); w, h = im.size; print(max(im.getpixel(p)[3] for p in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)]))`], { cwd: root, encoding: 'utf8' });
-    assert.equal(corners.trim(), '0', file);
+test('every icon is the rounded tile, and the 128 keeps the store\'s clear space', () => {
+  // Every size is the tile with rounded (clear) corners. The 128 (Web Store, install dialog)
+  // is a 96 px tile inside 16 px of clear space; every smaller size fills its square.
+  const files = [...new Set([...Object.values(manifest.icons), ...Object.values(manifest.action.default_icon)])];
+  assert.equal(files.length, 5, 'icons 16, 24, 32, 48 and 128');
+  for (const file of files) {
+    const [corner, box] = execFileSync('python', ['-c', `from PIL import Image; im = Image.open(r'dist/extension/${file}').convert('RGBA'); w, h = im.size; print(max(im.getpixel(p)[3] for p in [(0, 0), (w - 1, 0), (0, h - 1), (w - 1, h - 1)])); print(im.split()[3].getbbox())`], { cwd: root, encoding: 'utf8' }).trim().split(/\r?\n/);
+    assert.equal(corner, '0', `${file}: clear corners`);
+    const size = +file.match(/(\d+)\.png$/)[1];
+    assert.equal(box, size === 128 ? '(16, 16, 112, 112)' : `(0, 0, ${size}, ${size})`, `${file}: tile area`);
   }
 });
 

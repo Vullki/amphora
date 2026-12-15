@@ -1,13 +1,12 @@
 {
   "name": "amphora",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "private": true,
   "description": "Save what ChatGPT and Claude remember about you.",
   "license": "MIT",
   "scripts": {
     "build": "node scripts/build.mjs",
     "icons": "node scripts/icons.mjs",
-    "glyph": "node scripts/glyph.mjs",
     "test": "node --test tests/*.test.mjs",
     "e2e": "node scripts/e2e.mjs",
     "store-art": "node scripts/store-art.mjs",
