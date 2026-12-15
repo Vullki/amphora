@@ -2,9 +2,9 @@
 
 All notable changes to Amphora. Newest first.
 
-## 1.0.0 (unreleased)
+## 1.0.0 (2026-12-15)
 
-First public release: a Chrome extension and a userscript, built from one shared core.
+First public release: a Chrome extension and a userscript, built from one shared core. Published on the [Chrome Web Store](https://chromewebstore.google.com/detail/pciiejdpahgjghkfmajgcapfjlminikm) on 2026-12-15.
 
 ### ChatGPT
 - Exports your saved memories, each with its date and the chat it came from.
