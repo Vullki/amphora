@@ -1,12 +1,12 @@
 // ==UserScript==
 // @name         Amphora: Memory Exporter for ChatGPT
 // @namespace    https://vullki.com/
-// @version      1.0.1
+// @version      1.0.2
 // @description  Export your ChatGPT memory: saved memories and the memory summary, as Markdown, CSV or JSON, or copy it as text.
 // @author       VULLKI
 // @license      MIT
 // @homepageURL  https://vullki.com/
-// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAFJ0lEQVR4AaxXWUhVaxT+9m7Ue4uKJm0issiGhyghCiIoqHsfckBFBBVfVPRBb+CLQpqKL2pOINdZEURB0Qe9V/HFWZxwQM0RnK84II4PIp67vh+UlPTsI4nLs/f//+v71ln/mtRx4Cc1NdU2Kirqa0BAQJuXl9e6p6fnjojpmLJDDGIRk9gH6LDPgOjo6L/q6+tHy8vLv7S0tDj09vb+1t/fr4ngmKIRg1jEFOyRmJiYkB+N2DMgLCzs7+rq6m9DQ0NW29vbMJlMv1SIKdjWVVVVieTaNUIZIO75XFdX57+ysmIx6YkTJyzSIQe5yEkj9MTERJvu7u7o1dVVvlssp06dwrt375QRRpXJ1dPTE01ufWlpyX9sbMz6uC7f2NjAs2fPlAGWYIyOjloLt58+PT39B+/HEuXdszs7O3j16hW6urosNoCcwv2nvrm5ab8LaMnnmTNnIKkJ+SaQwFLet0SfZ8mtiyW/88VScXZ2xtraGhYWFqBpmsUeIB+5dXnQlPkG/sjZPaKamhpcu3YNgYGBuHjx4t46zxiAUkfkrEYD9inL4qHvmqZBchiRkZEIDQ3FzZs3MTg4CG9vb0RERCA8PBy6ruMojIN7hgxgsJ09exbnzp1DZ2cnXr58idOnTyMtLQ0jIyN4/PixCsb29nacP38eVlZWoM5Bsp+9q0L0s40f127fvo2CggKkp6fj9evXyMnJwdOnT+Ho6AjGwp07d5Cdna3qAc9Qbty4YdYTvAfdiKUhISEoLi6Gi4sLKioq1J3T1RLFYB0gxuXLl1FSUgInJyeVFUFBQWYN4JdUHqAlhwkPTU5O4uTJk2DZbWpqUve8tbWF1tZWNDY2qnVmRHNzs3pmik5NTSkDDsPlOrENxUBHRwdevHih7tXHxweurq6QMorFxUWQKDk5WQUi1+kNBwcHSHlXBpDkKDFrAC1ta2vD/fv3Qbf6+vqqLCgrK4Ofn58ipuulzaqU5P6tW7dUsFL3KHLuGYqB9fV1FBUVqcoXHx8P1gCSfPjwAR8/foSNjQ2klYOeoIfy8vJAHRIcJfSWWQ8QQNM02NnZQfo5ZLBQlS8gIAB9fX2YmZmBTD1qrbS0VF0JM0DTjFVHQwbQCOY3iw7dyrR7+/YtcnNzwW9LL9ja2iojpLPi0qVLKl6oZ07UFRD0KCHI3NycSj8+s/wyyGTcAgN0YmJCxQJdeuXKFczOzh4Ft7fH84Y9UFtbiydPnsDe3l5VPRYj3rebmxsyMjLw/v17FagPHz5U6UlDjYghA2hyQ0MDOE4x0Jj/HFKZdqyE3d3dqiSnpKSANUOGUKoYTkMx1GTocFZWluoBHEAYlJqmgUXn3r17YHzs9gcBNIQn50y6mLouD4YUmGqMfJZkZgS9wM/x8XHVE+glilE8cuti9XcqyIuh39jYWNXt3N3dVVPKz8+Hv7+/GkwSEhJUJhgBIqd02O/69evX/2Vj4YI5ITDvmOnn4eGBgYEBDA8P49OnT6pTLi8v84ghb5Lz6tWr/+gXLlxIl8Fi0xz57j4ZCgsLwdGa6cjBhDNBZWUltwyRE4ucwp2hJyUl/ffgwYMIa2trw8oyy6k+kJmZibi4OAQHBxsuPCQnl3B+IbdOs+UeE54/f57BDR4wJ9SRmR7z8/NK+Mw1c3rcJwe5hPMbdZQB8mCSgcNfZvzP0mQ2eD88LOu/5JdYxCQ2OcglwCaR/f8dy9iVKL3c7s2bN18fPXrUdvfu3Q2p+yYRHFNMxCAWMYlNDhLvyv8AAAD//24iEMgAAAAGSURBVAMAO90aCd3o8NIAAAAASUVORK5CYII=
+// @icon         data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADlElEQVR4Xr1X3StsURRfaxxSKHJrEhrF+Brp1sibPMjHw9R13yTkjQdP/gMPPCrTJPLdCPFwU0Te5FG6N43ijYSUpCg0p7Nvazd77pkz++xzZu7t/uo0H3t97d9ae5+1EEwIBoNfdF0fY4x9A4AmRNTM69mCMaYDQAwRdzVNi5ydnT0JWyi+NDc3hxhjUUQsztaRGzDGXhBx8Pz8fI/keQAJ5z9UOz45OYHc3FxHH/F4HNra2pRyxAgifqcgNKL98/OTdq4xxmwVc3JywDAMxwBITmUnAc0wjGgwGPRrHx8fY0S7k9Ls7CxUVlZy/VAolBbI3h5nFG5vb90EQCjmvgOBwE8A+Gq1WFhYKN3t29sbHB0dQVFRUXL99fUVurq6lDo2+IWNjY1xAEip9o2NDaiqqrKlm9hCTNZv2m8rrq+vob+/X2ZPp7ynHTWfz+dIozVlqhQq7GnScy6MXV5ewuHhYUrkFxcXMD09nZaC8fFxCAQCKbI9PT1QX1+vLFxp5YtqPz09he3t7TQDFKD5RNB3CoweM0pLS6G2tpb/ZceQhxYyeYaHh6GgoCBFhwqWcpyJHSErZUBEK4QEJiYmoKOjQ7qb0dFRnuvJycmkvFnfjgFlCohaobi8vAx+v195GXV3d/O7YmRkhAdB+iJVtimQVYiZSgLVQU1NjSuKGxoa+DEWebeyaIWyBvLy8mB1dRW8Xq8r58JZeXk5LCws8HeHU11gdXV12gvg+PhYeXSyQXt7u1RNykBfXx9Eo1HH6J12R+vEINmzk5UW4d3dHdzf39sWTia4ubnh9uwgLUJCXV1dsopFNWfzSUWpgm0P8Pz8/E8YcLKDPp9P2oXk5+fDwcFBJmxL0dnZCbpOLaEctsfw/f0d5ufns6JdpCoSifAWTVWsynuALhRqPtxUu1Vmf38fdnZ2HHWVfSBhamqKd0G9vb2u00E359zcnCt5rKiosO9ETRgaGuKPExYXF2Fra8tJLAnqTqlFdhxA1tbWeMdr01pxrKyswObmpmvn1J57EDHmNsdLS0twdXUlzWssFoP19XXHnJt9kW+PYRi7bgMguXA4LD0ZMzMzGTlPdFW7dBNGaFxyE0RJSQkMDAxIHVGnROtu7CRkXsi35+Hh4YkxNpgYIJWgVr2lpUXqpLW1VdnKm0G+yCf5Tjb3Xq/3vw6nj4+Pf4ZTgbKyMj6eIyIfz60Dy1+Aj+eMMT6e086Frd96f6GVBwRgRAAAAABJRU5ErkJggg==
 // @match        https://chatgpt.com/*
 // @grant        GM_registerMenuCommand
 // @grant        GM_setClipboard
@@ -360,7 +360,7 @@ const module = { exports: {} };
   // Every file says how it was made: a credit, not a copyright (the memories are the
   // person's own). Markdown and Copy end with one line; JSON carries a field; CSV gets
   // nothing, because an extra row would turn into a fake memory in every sheet.
-  const VERSION = '1.0.1'; // kept in step with extension/manifest.json by tests/build.test.mjs
+  const VERSION = '1.0.2'; // kept in step with extension/manifest.json by tests/build.test.mjs
   const SITE = 'https://vullki.com/';
   const CREDIT = '*Exported with Amphora by VULLKI · [vullki.com](https://vullki.com/)*';
 

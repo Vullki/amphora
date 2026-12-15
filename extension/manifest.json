@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Amphora: AI Memory Exporter for ChatGPT & Claude",
   "short_name": "Amphora",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Export your ChatGPT and Claude memory as Markdown, CSV or JSON, or copy it as text. Runs in your browser.",
   "homepage_url": "https://vullki.com/",
   "minimum_chrome_version": "123",

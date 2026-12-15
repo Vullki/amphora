@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/pciiejdpahgjghkfmajgcapfjlminikm"><img src="https://img.shields.io/badge/Chrome_Web_Store-Install-0D0D0D?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install from the Chrome Web Store"></a>
-  <a href="https://github.com/Vullki/amphora/releases/latest"><img src="https://img.shields.io/badge/Version-1.0.1-0D0D0D?style=for-the-badge" alt="Version 1.0.1"></a>
+  <a href="https://github.com/Vullki/amphora/releases/latest"><img src="https://img.shields.io/badge/Version-1.0.2-0D0D0D?style=for-the-badge" alt="Version 1.0.2"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D0D0D?style=for-the-badge" alt="MIT license"></a>
 </p>
 
@@ -76,7 +76,7 @@ npm run build
 
 This writes:
 - `dist/extension/`: load it in Chrome at `chrome://extensions` with **Load unpacked** (Developer mode on).
-- `dist/amphora-1.0.1.zip`: the package for the Chrome Web Store.
+- `dist/amphora-1.0.2.zip`: the package for the Chrome Web Store.
 - `userscript/amphora.user.js`: the userscript.
 
 Tests:

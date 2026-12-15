@@ -1,7 +1,8 @@
 // Makes the store's promo video from a screen recording of the Claude flow:
 //   intro card (the vase and the wordmark) → the recording, trimmed, at real speed → end card.
 // 1920x1080, 60 fps, H.264, no sound (the recording's track is silent; add music on YouTube or here).
-// The recording is 1780x1080: the sides are filled with a blur of the frame itself.
+// The recording (2026-12-16, with 1.0.2's toolbar icon) is 1186x720, shown 1780x1080: the sides
+// are filled with a blur of the frame itself.
 //
 //   node scripts/promo-video.mjs <recording.mp4> [out.mp4]
 // Default out: design/art/amphora-promo-1080p.mp4 (design/art/ is not in git). Needs ffmpeg.
@@ -15,9 +16,9 @@ import { fileURLToPath } from 'node:url';
 const [recording, out = fileURLToPath(new URL('../design/art/amphora-promo-1080p.mp4', import.meta.url))] = process.argv.slice(2);
 if (!recording) throw new Error('usage: node scripts/promo-video.mjs <recording.mp4> [out.mp4]');
 
-// Where the recording is trimmed: from the cursor heading to the toolbar icon to the
-// receipt and Chrome's "Done" bubble, before the popup closes.
-const CLIP = { from: 2.0, to: 16.5 };
+// Where the recording is trimmed: from the cursor heading to the toolbar icon (the click is at
+// 2.55 s) to the receipt and Chrome's download bubble, before the popup closes.
+const CLIP = { from: 0.9, to: 13.5 };
 const INTRO = 2.4; // seconds on screen, fades included
 const OUTRO = 3.6;
 const FADE = 0.5;

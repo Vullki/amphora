@@ -2,7 +2,20 @@
 
 All notable changes to Amphora. Newest first.
 
+## 1.0.2 (2026-12-16)
+
+The toolbar icon, redrawn. Everything else is as in 1.0.1: the same code, permissions and exports.
+
+### Changed
+- **The toolbar icon:** the vase as a plain silhouette on the carbon tile, drawn pixel by pixel by VULLKI at 16, 24
+  and 32 px. In 1.0.1 it was the full icon scaled down, and at 16 px its vase blurred into a pale shield. The full
+  icon stays everywhere else: the extensions page, the install dialog and the Chrome Web Store.
+- The userscript's icon is the new 32 px silhouette.
+- The Chrome Web Store screenshots and the README's demo show the new icon.
+
 ## 1.0.1 (2026-12-15)
+
+Released on GitHub only: 1.0.2 replaced it before it reached the Chrome Web Store.
 
 A new icon. Everything else is as in 1.0.0: the same code, permissions and exports.
 
