@@ -143,4 +143,6 @@ for (const button of document.querySelectorAll('[data-open]')) {
   });
 }
 formatButtons.forEach((button) => button.addEventListener('click', () => exportAs(button)));
+// The feedback page opens knowing which app and version sent the person, and nothing else.
+$('feedback').href += `&v=${chrome.runtime.getManifest().version}`;
 start();

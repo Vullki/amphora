@@ -64,6 +64,13 @@ test('the version in the files\' credit is the manifest\'s', async () => {
   assert.equal(createRequire(import.meta.url)('../src/core.js').VERSION, manifest.version);
 });
 
+test('the feedback button carries the app\'s id, and the popup adds the version', () => {
+  const page = read('dist/extension/popup.html').toString();
+  assert.match(page, /id="feedback"[^>]*href="https:\/\/vullki\.com\/feedback\/\?tool=amphora"/);
+  assert.match(read('dist/extension/popup.js').toString(), /\$\('feedback'\)\.href \+= `&v=\$\{chrome\.runtime\.getManifest\(\)\.version\}`/);
+  assert.deepEqual(manifest.permissions, ['activeTab', 'scripting'], 'a link needs no permission');
+});
+
 test('the userscript keeps the core out of the page (no AmphoraCore global)', () => {
   const page = {};
   vm.createContext(page);

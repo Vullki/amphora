@@ -37,6 +37,7 @@ async function popupShot({ url, peek, done }) {
   const page = await browser.newPage({ viewport: { width: 340, height: 560 }, deviceScaleFactor: 2 });
   await page.addInitScript(({ url, peek, done }) => {
     window.chrome = {
+      runtime: { getManifest: () => ({ version: '0.0.0' }) },
       tabs: { query: async () => [{ id: 1, url }], create: async () => {} },
       scripting: {
         executeScript: async ({ files, args }) => {

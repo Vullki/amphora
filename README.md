@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://chromewebstore.google.com/detail/pciiejdpahgjghkfmajgcapfjlminikm"><img src="https://img.shields.io/badge/Chrome_Web_Store-Install-0D0D0D?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Install from the Chrome Web Store"></a>
-  <a href="https://github.com/Vullki/amphora/releases/latest"><img src="https://img.shields.io/badge/Version-1.0.2-0D0D0D?style=for-the-badge" alt="Version 1.0.2"></a>
+  <a href="https://github.com/Vullki/amphora/releases/latest"><img src="https://img.shields.io/badge/Version-1.1.0-0D0D0D?style=for-the-badge" alt="Version 1.1.0"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-0D0D0D?style=for-the-badge" alt="MIT license"></a>
 </p>
 
@@ -63,6 +63,7 @@ On any other page, Amphora offers to open ChatGPT or Claude for you.
 - Nothing is sent to VULLKI or anyone else. No analytics, no account to create, and the extension stores nothing.
 - It only reads. It never adds, edits or deletes a memory.
 - Two permissions: `activeTab` and `scripting`. No standing access to any website.
+- The Feedback button opens a page on vullki.com with only Amphora's name and version in the link. What you write there is sent only when you press Send.
 
 Full policy: [PRIVACY.md](PRIVACY.md), also at [vullki.com/tools/amphora/privacy](https://vullki.com/tools/amphora/privacy/).
 
@@ -76,7 +77,7 @@ npm run build
 
 This writes:
 - `dist/extension/`: load it in Chrome at `chrome://extensions` with **Load unpacked** (Developer mode on).
-- `dist/amphora-1.0.2.zip`: the package for the Chrome Web Store.
+- `dist/amphora-1.1.0.zip`: the package for the Chrome Web Store.
 - `userscript/amphora.user.js`: the userscript.
 
 Tests:
@@ -98,7 +99,7 @@ The extension and the userscript share one core, `src/core.js`. The popup lives 
 
 ## Support
 
-Questions or problems: [open an issue](https://github.com/Vullki/amphora/issues) or write to contact@vullki.com.
+Questions, problems or ideas: press **Feedback** in the popup (it opens [vullki.com/feedback](https://vullki.com/feedback/?tool=amphora)), [open an issue](https://github.com/Vullki/amphora/issues), or write to contact@vullki.com.
 
 ## License
 

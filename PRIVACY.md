@@ -1,6 +1,6 @@
 # Privacy Policy for Amphora: AI Memory Exporter for ChatGPT & Claude
 
-Last updated: 2026-12-14
+Last updated: 2026-12-22
 
 Amphora is a free browser extension by VULLKI (https://vullki.com/). It exports your own ChatGPT or Claude memory to a file or to your clipboard. This policy explains what Amphora handles, where it goes, and what it never does.
 
@@ -37,7 +37,11 @@ Only to build the export you asked for: a Markdown, CSV or JSON file, or text co
 - To ChatGPT (chatgpt.com) or Claude (claude.ai), from your own browser tab, to read your memory. These are requests to OpenAI's or Anthropic's service, the same kind their own pages make for you. Their handling of your data is covered by their privacy policies: OpenAI https://openai.com/policies/privacy-policy/ and Anthropic https://www.anthropic.com/legal/privacy
 - Into the file you download, saved by Chrome like any other download, or onto your clipboard when you choose Copy.
 
-Nothing else. Amphora has no server. Nothing is sent to VULLKI, and nothing is shared with, sold to or used by any third party.
+Nothing else. Amphora has no server. Nothing from your memory or your account is sent to VULLKI, and nothing is shared with, sold to or used by any third party.
+
+## The Feedback button
+
+From version 1.1.0, the popup has a Feedback button. When you click it, your browser opens https://vullki.com/feedback/ in a new tab. The link carries two things: Amphora's name and its version. Nothing from your memory, your account or your current tab goes with it. What you write on that page reaches VULLKI only when you press Send there, and it is covered by VULLKI's own privacy policy: https://vullki.com/privacy/
 
 ## Storage and retention
 

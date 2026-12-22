@@ -2,6 +2,20 @@
 
 All notable changes to Amphora. Newest first.
 
+## 1.1.0 (unreleased)
+
+A way to answer back. The exports are as in 1.0.2.
+
+### Added
+- **A Feedback button** at the bottom of the popup, on every screen. It opens [vullki.com/feedback](https://vullki.com/feedback/?tool=amphora)
+  in a new tab for praise, a bug, an idea or a concern; no GitHub account needed. The link carries Amphora's name and
+  version, and nothing from your memory, your account or your tab.
+
+### Changed
+- The privacy policy has a short section on the button.
+
+No new permission: Amphora still asks for `activeTab` and `scripting` only.
+
 ## 1.0.2 (2026-12-16)
 
 The toolbar icon, redrawn. Everything else is as in 1.0.1: the same code, permissions and exports.

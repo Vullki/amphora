@@ -99,6 +99,9 @@ await context.route('https://claude.ai/**', (route) => {
   return route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Claude</title><body>chat</body>' });
 });
 
+// The feedback page, stood in: the button's link is what is under test.
+await context.route('https://vullki.com/**', (route) => route.fulfill({ contentType: 'text/html', body: '<!doctype html><title>Feedback</title>' }));
+
 try {
   // The extension's id, read from Chrome's own extensions page.
   const admin = await context.newPage();
@@ -200,6 +203,14 @@ try {
   await popup.bringToFront();
   await popup.screenshot({ path: new URL('popup-elsewhere.png', shots).pathname.slice(1) });
 
+  // 5b. Feedback is there on every screen, and opens the page with the app and version only.
+  const before = state.calls.length;
+  const [feedback] = await Promise.all([context.waitForEvent('page'), popup.getByRole('link', { name: 'Feedback' }).click()]);
+  await feedback.waitForLoadState();
+  assert.equal(feedback.url(), `https://vullki.com/feedback/?tool=amphora&v=${manifest.version}`);
+  assert.equal(await feedback.evaluate(() => document.referrer), '');
+  assert.equal(state.calls.length, before, 'the button reads nothing from ChatGPT or Claude');
+  await feedback.close();
   await popup.close();
 
   // 6. On Claude: every memory file, counted at once and read in full on export.
@@ -275,7 +286,7 @@ try {
   await settings.getByText('Downloaded 3 saved memories and the summary.').waitFor();
 
   assert.deepEqual(errors, []);
-  console.log('E2E passed: count, Markdown, CSV, JSON, Copy, receipts, pour, summary failure, signed out, not on ChatGPT, Claude (memory files: count, Markdown, reads only; classic memory; still, signed out), reduced motion, userscript.');
+  console.log('E2E passed: count, Markdown, CSV, JSON, Copy, receipts, pour, summary failure, signed out, not on ChatGPT, feedback, Claude (memory files: count, Markdown, reads only; classic memory; still, signed out), reduced motion, userscript.');
 } finally {
   await context.close();
   rmSync(work, { recursive: true, force: true });
