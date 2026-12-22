@@ -2,7 +2,7 @@
 
 All notable changes to Amphora. Newest first.
 
-## 1.1.0 (unreleased)
+## 1.1.0 (2026-12-22)
 
 A way to answer back. The exports are as in 1.0.2.
 
